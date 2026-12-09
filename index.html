@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crate Diggers Records</title>
+<meta name="claude:search" content="A sample record shop website with a filterable grid of vinyl albums. Visitors narrow eighteen records by genre, decade, condition, original pressing and price, search by artist or title, sort, and add records to a basket. Cobalt header, square sleeves with generated cover art and black discs sliding out, like an online vinyl store or crate-digging bin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop with a little swagger
+   IDEA a record shop crate: sleeves filed by genre, each one pulled half out to show the vinyl
+   PICTURE the filter grid itself, every card a printed sleeve with its own cover art and the disc sliding out
+   COLOUR white ground, cobalt band, pale cobalt panels, hot red-orange accent for price and actions
+   TYPE Archivo 800 display + Archivo text
+   LAYOUT cobalt header with title and search; filters left of grid on laptop; on phone stacked controls above a 2-col grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d1a);--ink:light-dark(#111426,#e9ebf5);--muted:light-dark(#4f5470,#a3a8c3);--band:light-dark(#2333c9,#1a2696);--tint:light-dark(#eceefb,#151933);--line:light-dark(#d7daf0,#272c4d);--acc:light-dark(#e63d1f,#ff6e4f);--card:light-dark(#ffffff,#10132a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f3f4ff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font:800 22px/1 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.cart{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff66;background:none;cursor:pointer}
+.cart b{background:var(--acc);color:#fff;border-radius:11px;min-width:22px;padding:0 6px;font-size:13px;line-height:22px;text-align:center}
+.hero{padding:18px max(5vw,16px) 28px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px 40px;align-items:end}
+h1{font:800 clamp(32px,4.4vw,50px)/1.05 Archivo,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.hero p{margin:10px 0 0;opacity:.88;max-width:52ch}
+.search{position:relative}
+.search input{width:100%;height:52px;border-radius:26px;border:0;padding:0 20px 0 48px;font-size:17px;background:#fff;color:#111426}
+.search svg{position:absolute;left:18px;top:16px}
+.shop{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+aside{position:sticky;top:16px;display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.chip small{font-size:13px;opacity:.7}
+.chip:disabled{opacity:.4;cursor:default}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--band)}
+.range{display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.range b{color:var(--ink);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+.bar .count{font-weight:700;margin-right:auto}
+.pills{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.pills:empty{display:none}
+.pill{border:0;background:var(--tint);border-radius:16px;padding:4px 12px;font-size:14px;cursor:pointer;min-height:32px}
+.pill:hover{text-decoration:line-through}
+.link{background:none;border:0;color:var(--acc);font-weight:700;cursor:pointer;min-height:44px;padding:0 4px}
+select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.pic{background:var(--tint);aspect-ratio:11/9;position:relative}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.disc{transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.card:hover .disc{transform:translateX(18px) rotate(40deg)}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.disc{transition:none}}
+.flag{position:absolute;top:10px;right:10px;background:var(--acc);color:#fff;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{margin:0;font:800 18px/1.15 Archivo,sans-serif;letter-spacing:-.01em}
+.price{font-weight:800;color:var(--acc);white-space:nowrap}
+.artist{color:var(--muted);font-size:15px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:10px;padding:1px 8px;white-space:nowrap}
+.add{margin-top:auto;min-height:44px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 40%,transparent);background:none;font-weight:700;cursor:pointer}
+.add:hover{background:var(--tint)}
+.add.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:48px 24px;text-align:center;color:var(--muted)}
+.empty h3{font:800 24px Archivo,sans-serif;color:var(--ink);margin:0 0 6px}
+.toggle{display:none}
+.info{background:var(--tint);margin-top:48px}
+.info .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.info h2{font:800 21px/1.2 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.info p{margin:0;color:var(--muted)}
+footer{background:var(--band);color:#f3f4ff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:15px}
+footer p{margin:0}
+footer .note{opacity:.8;width:100%}
+@media(max-width:900px){.shop{grid-template-columns:minmax(0,1fr)}aside{position:static;display:none;gap:18px;padding:16px;border:1px solid var(--line);border-radius:16px}aside.open{display:grid}.toggle{display:inline-flex}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:10px 12px 12px}.card h3{font-size:16px}.top{flex-direction:column;gap:2px}.info .wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#shop"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#111"/><circle cx="14" cy="14" r="9" fill="none" stroke="#333"/><circle cx="14" cy="14" r="5" fill="#ff6e4f"/><circle cx="14" cy="14" r="1.2" fill="#fff"/></svg>Crate Diggers</a>
+    <div class="links"><a href="#shop">Records</a><a href="#grading">Grading</a><a href="#delivery">Shipping</a><a href="#contact">Visit</a></div>
+    <button class="cart" id="cartBtn" type="button" aria-live="polite">Basket <b id="cartN">0</b></button>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Dig through the crates</h1>
+      <p>Used and new vinyl, graded by hand. Filter by genre, decade and condition to find your next record.</p>
+    </div>
+    <label class="search" for="q"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6" fill="none" stroke="#2333c9" stroke-width="2"/><path d="M12 12l5 5" stroke="#2333c9" stroke-width="2"/></svg><input id="q" type="search" placeholder="Search artist or album" aria-label="Search records"></label>
+  </div>
+</header>
+
+<main class="band" id="shop">
+  <div class="wrap shop">
+    <aside id="filters" aria-label="Filters">
+      <fieldset><legend>Genre</legend><div class="chips" data-f="g"></div></fieldset>
+      <fieldset><legend>Decade</legend><div class="chips" data-f="dec"></div></fieldset>
+      <fieldset><legend>Condition</legend><div class="chips" data-f="cond"></div></fieldset>
+      <fieldset><legend>Pressing</legend><label class="tog" for="orig"><input id="orig" type="checkbox"> Original pressings only</label></fieldset>
+      <fieldset><legend>Price</legend><div class="range"><span>Up to</span><b id="maxOut">$60</b></div><input id="max" type="range" min="8" max="60" step="2" value="60" aria-label="Maximum price"></fieldset>
+    </aside>
+    <section aria-label="Records">
+      <div class="bar">
+        <span class="count" id="count" aria-live="polite"></span>
+        <button class="chip toggle" id="fBtn" type="button" aria-controls="filters" aria-expanded="false">Filters</button>
+        <label for="sort" class="sr">Sort</label>
+        <select id="sort"><option value="pop">Staff picks first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="year">Oldest first</option><option value="name">Artist A–Z</option></select>
+        <div class="pills" id="pills"></div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
+  </div>
+</main>
+
+<section class="band info" id="delivery">
+  <div class="wrap">
+    <div id="grading"><h2>Graded by ear</h2><p>Every used record is play-tested and graded on its vinyl and sleeve. Mint means sealed or unplayed; Good means audible surface noise but no skips.</p></div>
+    <div><h2>Shipped flat and stiff</h2><p>Records travel out of their sleeves between card stiffeners to stop seam splits. $5 shipping, free over $50.</p></div>
+    <div><h2>Trade your crates</h2><p>Bring records in Tuesday to Saturday and we'll make a cash or store-credit offer on the spot.</p></div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <p><strong>Crate Diggers Records</strong><br>48 Groove Street</p>
+    <p>Open Tue–Sun, 11am–7pm<br>Phone 555-0178</p>
+    <p class="note">Sample shop: the artists, albums and prices are invented examples.</p>
+  </div>
+</footer>
+
+<script>
+{
+const P=[
+{id:1,t:"Blue Hour Sessions",a:"The Marlow Quartet",g:"jazz",y:1962,cond:"vg",orig:1,price:48,pop:97,c:["#1f3a8a","#f2e9d8","#e63d1f"]},
+{id:2,t:"Velvet Static",a:"Nova Reyes",g:"soul",y:1974,cond:"vg",orig:1,price:36,pop:93,c:["#f4b43a","#7a2b12","#fff2d6"]},
+{id:3,t:"Concrete Garden",a:"Halfmoon Riot",g:"rock",y:1979,cond:"good",orig:1,price:18,pop:80,c:["#e8e3d9","#d42a1f","#151515"]},
+{id:4,t:"Signal / Noise",a:"Kestrel",g:"elec",y:1996,cond:"mint",orig:0,price:28,pop:88,c:["#0e1026","#41e0c8","#ff4f8b"]},
+{id:5,t:"Back Porch Light",a:"June Calloway",g:"folk",y:1971,cond:"vg",orig:1,price:32,pop:74,c:["#f6d9a8","#3f6b4e","#e86a2c"]},
+{id:6,t:"Corner Store Tapes",a:"DJ Lowkey & Prism",g:"hiphop",y:1994,cond:"vg",orig:1,price:44,pop:91,c:["#111111","#f5d020","#ffffff"]},
+{id:7,t:"Midnight Arithmetic",a:"Eli Brandt Trio",g:"jazz",y:1958,cond:"good",orig:1,price:56,pop:85,c:["#e6e0d0","#111111","#2e6bd9"]},
+{id:8,t:"Sugar on the Wire",a:"The Delmonts",g:"soul",y:1968,cond:"good",orig:1,price:24,pop:70,c:["#c2262e","#ffd9a8","#1b1b1b"]},
+{id:9,t:"Neon Weather",a:"Glass Antlers",g:"rock",y:1986,cond:"vg",orig:1,price:22,pop:77,c:["#1c1c3a","#ff5fa2","#56d6ff"]},
+{id:10,t:"Low Orbit",a:"Mira Sol",g:"elec",y:2023,cond:"mint",orig:0,price:30,pop:95,c:["#f1efe9","#2333c9","#e63d1f"]},
+{id:11,t:"Salt Roads",a:"The Linnet Family",g:"folk",y:1966,cond:"good",orig:1,price:14,pop:58,c:["#cfe3ea","#2c4a5a","#f2c14e"]},
+{id:12,t:"Uptown Ledger",a:"Big Ruth",g:"hiphop",y:2021,cond:"mint",orig:0,price:26,pop:86,c:["#2a9d5c","#0f2216","#f7f1e3"]},
+{id:13,t:"Afterglow Ballroom",a:"Odessa Grant",g:"soul",y:1977,cond:"mint",orig:0,price:27,pop:82,c:["#5b2a86","#ffb347","#ffe8c7"]},
+{id:14,t:"Three Chords East",a:"Rust Belt Saints",g:"rock",y:1972,cond:"vg",orig:1,price:34,pop:68,c:["#2b2b2b","#e8c547","#e63d1f"]},
+{id:15,t:"Shape of Small Rooms",a:"Ana Petrov",g:"jazz",y:2019,cond:"mint",orig:0,price:29,pop:79,c:["#ff6b4a","#1d1d3a","#f8efe0"]},
+{id:16,t:"Tidal Lock",a:"Subharmonic",g:"elec",y:1983,cond:"good",orig:1,price:16,pop:62,c:["#e9f0f2","#111111","#1fb5a5"]},
+{id:17,t:"Kitchen Radio",a:"Hollis & Fern",g:"folk",y:2022,cond:"mint",orig:0,price:24,pop:72,c:["#9ec27a","#28361f","#fff5dc"]},
+{id:18,t:"Golden Era Dubs",a:"MC Saffron",g:"hiphop",y:1988,cond:"good",orig:1,price:19,pop:66,c:["#d9452b","#f3e7cf","#1b1b1b"]}
+];
+P.forEach(p=>{p.dec=p.y>=2000?"new":String(Math.floor(p.y/10)%10)+"0s"});
+const F={g:[["jazz","Jazz"],["soul","Soul & funk"],["rock","Rock"],["elec","Electronic"],["hiphop","Hip-hop"],["folk","Folk"]],dec:[["50s","50s"],["60s","60s"],["70s","70s"],["80s","80s"],["90s","90s"],["new","2000s+"]],cond:[["mint","Mint"],["vg","Very good"],["good","Good"]]};
+const LBL={};for(const f in F)LBL[f]=Object.fromEntries(F[f]);
+const KEY="cratediggers-filters";
+let S={q:"",g:[],dec:[],cond:[],orig:false,max:60,sort:"pop"},cart=[];
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s);cart=JSON.parse(localStorage.getItem(KEY+"-cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+"-cart",JSON.stringify(cart))}catch(e){}};
+
+/* sleeve art: 144x144 cover, style set by genre */
+function art(p,r){
+  const [b,m,a]=p.c,W=144;let o=`<rect width="${W}" height="${W}" fill="${b}"/>`;
+  if(p.g==="jazz"){let y=14;while(y<W-20){const h=6+r()*18,w=30+r()*100;o+=`<rect x="${(r()<.5?12:W-12-w).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${r()<.25?a:m}"/>`;y+=h+5}}
+  else if(p.g==="soul"){const cx=30+r()*84,cy=30+r()*84;for(let x=6;x<W;x+=10)for(let y=6;y<W;y+=10){const d=Math.hypot(x-cx,y-cy),rr=Math.max(.6,4.6-d/22);o+=`<circle cx="${x}" cy="${y}" r="${rr.toFixed(2)}" fill="${m}"/>`}o+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16" fill="${a}"/>`}
+  else if(p.g==="rock"){const s=18+r()*12;for(let i=-W;i<W*2;i+=s*2)o+=`<path d="M${i} 0h${s}l${-W} ${W}h${-s}Z" fill="${m}"/>`;o+=`<circle cx="${(40+r()*64).toFixed(1)}" cy="${(40+r()*64).toFixed(1)}" r="${(20+r()*14).toFixed(1)}" fill="${a}"/>`}
+  else if(p.g==="elec"){const cx=50+r()*44,cy=50+r()*44;for(let k=8;k<130;k+=9)o+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${k}" fill="none" stroke="${m}" stroke-width="${(1+k/40).toFixed(1)}"/>`;o+=`<rect x="${(r()*100).toFixed(1)}" y="${(r()*100).toFixed(1)}" width="34" height="34" fill="${a}" style="mix-blend-mode:multiply"/>`}
+  else if(p.g==="hiphop"){const n=4,s=W/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=r();o+=v<.45?`<rect x="${i*s+3}" y="${j*s+3}" width="${s-6}" height="${s-6}" fill="${v<.3?m:a}"/>`:v<.7?`<circle cx="${i*s+s/2}" cy="${j*s+s/2}" r="${s/2-4}" fill="${m}"/>`:""}}
+  else{o+=`<circle cx="${(40+r()*64).toFixed(1)}" cy="${(36+r()*20).toFixed(1)}" r="18" fill="${a}"/>`;[86,102,118].forEach((h,i)=>{o+=`<path d="M0 ${h}C${30+r()*20} ${h-24-r()*14} ${80+r()*20} ${h+10} ${W} ${h-18}V${W}H0Z" fill="${m}" opacity="${(.55+i*.22).toFixed(2)}"/>`})}
+  return o;
+}
+function draw(p){
+  let s=p.id*9301+7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const lab=p.c[2],X=34,Y=20,W=144;
+  const grooves=[66,60,54,48,42,36,30].map(k=>`<circle r="${k}" fill="none" stroke="#2c2c30" stroke-width="${k%12?0.8:1.6}"/>`).join("");
+  return `<svg viewBox="0 0 240 196" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="cl${p.id}"><rect width="${W}" height="${W}"/></clipPath></defs>
+<ellipse cx="${X+W/2+18}" cy="${Y+W+12}" rx="${W/2+30}" ry="6" fill="#000" opacity=".12"/>
+<g transform="translate(${X+W-30} ${Y+W/2})"><g class="disc"><circle r="72" fill="#111214"/>${grooves}<path d="M-50 -50A72 72 0 0 1 50 -50L0 0Z" fill="#fff" opacity=".06"/><circle r="22" fill="${lab}"/><circle r="22" fill="none" stroke="#000" stroke-opacity=".2"/><circle r="2.6" fill="var(--tint)"/></g></g>
+<g transform="translate(${X} ${Y})"><g clip-path="url(#cl${p.id})">${art(p,r)}</g><rect width="${W}" height="${W}" fill="none" stroke="#000" stroke-opacity=".18"/><rect x="${W-5}" width="5" height="${W}" fill="#000" opacity=".16"/><path d="M0 0H${W}L0 ${W*.55}Z" fill="#fff" opacity=".08"/></g></svg>`;
+}
+const pics={};P.forEach(p=>pics[p.id]=draw(p));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* filtering */
+const pass=(p,skip)=>["g","dec","cond"].every(f=>f===skip||!S[f].length||S[f].includes(p[f]))&&(!S.orig||p.orig)&&p.price<=S.max&&(!S.q.trim()||(p.t+" "+p.a).toLowerCase().includes(S.q.toLowerCase().trim()));
+const $=id=>document.getElementById(id),grid=$("grid");
+function chips(){
+  document.querySelectorAll(".chips").forEach(box=>{const f=box.dataset.f;
+    box.innerHTML=F[f].map(([v,t])=>{const n=P.filter(p=>pass(p,f)&&p[f]===v).length,on=S[f].includes(v);return`<button type="button" class="chip" data-f="${f}" data-v="${v}" aria-pressed="${on}"${!n&&!on?" disabled":""}>${t} <small>${n}</small></button>`}).join("")});
+}
+function render(){
+  const list=P.filter(p=>pass(p)).sort({pop:(a,b)=>b.pop-a.pop,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,year:(a,b)=>a.y-b.y,name:(a,b)=>a.a.localeCompare(b.a)}[S.sort]);
+  $("count").textContent=`${list.length} of ${P.length} records`;
+  grid.innerHTML=list.length?list.map(p=>{const inC=cart.includes(p.id);return`<li class="card"><div class="pic">${pics[p.id]}${p.orig?'<span class="flag">Original</span>':""}</div><div class="body"><div class="top"><h3>${esc(p.t)}</h3><span class="price">$${p.price}</span></div><p class="artist">${esc(p.a)} · ${p.y}</p><div class="tags"><span>${LBL.g[p.g]}</span><span>${LBL.cond[p.cond]}</span></div><button type="button" class="add${inC?" on":""}" data-id="${p.id}" aria-pressed="${inC}">${inC?"In basket ✓":"Add to basket"}</button></div></li>`}).join("")
+    :`<li class="empty" style="grid-column:1/-1"><h3>Nothing in this crate</h3><p>Try raising the price or removing a filter.</p><button type="button" class="link" data-clear>Clear all filters</button></li>`;
+  const pills=[];["g","dec","cond"].forEach(f=>S[f].forEach(v=>pills.push([f,v,LBL[f][v]])));
+  if(S.orig)pills.push(["orig",1,"Originals only"]);if(S.max<60)pills.push(["max",1,`Up to $${S.max}`]);if(S.q.trim())pills.push(["q",1,`“${S.q.trim()}”`]);
+  const pe=$("pills");pe.innerHTML="";
+  pills.forEach(([f,v,t])=>{const b=document.createElement("button");b.type="button";b.className="pill";b.dataset.f=f;b.dataset.v=v;b.textContent=t+" ×";b.setAttribute("aria-label","Remove filter "+t);pe.appendChild(b)});
+  if(pills.length){const c=document.createElement("button");c.type="button";c.className="link";c.dataset.clear="";c.textContent="Clear all";pe.appendChild(c)}
+  $("fBtn").textContent=pills.length?`Filters (${pills.length})`:"Filters";
+  $("cartN").textContent=cart.length;
+  chips();save();
+}
+const sync=()=>{$("q").value=S.q;$("orig").checked=S.orig;$("max").value=S.max;$("maxOut").textContent="$"+S.max;$("sort").value=S.sort};
+const clear=()=>{Object.assign(S,{q:"",g:[],dec:[],cond:[],orig:false,max:60});sync();render()};
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip[data-f]");if(c){const f=c.dataset.f,v=c.dataset.v;S[f]=S[f].includes(v)?S[f].filter(x=>x!==v):[...S[f],v];render();return}
+  const pl=e.target.closest(".pill");if(pl){const f=pl.dataset.f;if(f==="orig")S.orig=false;else if(f==="max")S.max=60;else if(f==="q")S.q="";else S[f]=S[f].filter(x=>x!==pl.dataset.v);sync();render();return}
+  if(e.target.closest("[data-clear]")){clear();return}
+  const a=e.target.closest(".add");if(a){const id=+a.dataset.id;cart=cart.includes(id)?cart.filter(x=>x!==id):[...cart,id];const on=cart.includes(id);a.classList.toggle("on",on);a.setAttribute("aria-pressed",on);a.textContent=on?"In basket ✓":"Add to basket";$("cartN").textContent=cart.length;save()}
+});
+$("q").addEventListener("input",e=>{S.q=e.target.value;render()});
+$("orig").addEventListener("change",e=>{S.orig=e.target.checked;render()});
+$("max").addEventListener("input",e=>{S.max=+e.target.value;$("maxOut").textContent="$"+S.max;render()});
+$("sort").addEventListener("change",e=>{S.sort=e.target.value;render()});
+$("fBtn").addEventListener("click",()=>{const o=$("filters").classList.toggle("open");$("fBtn").setAttribute("aria-expanded",o)});
+$("cartBtn").addEventListener("click",()=>{$("shop").scrollIntoView({behavior:"smooth"})});
+sync();render();
+}
+</script>
+</body>
+</html>
